@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { DraftBadge } from "@/components/ui/DraftBadge";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { mentors } from "@/content/mentors";
 import { site } from "@/content/site";
 import { getClinician } from "@/lib/content";
 import { breadcrumbSchema, personSchema } from "@/lib/schema";
@@ -143,6 +144,33 @@ export default function AboutPage() {
             <p className="measure text-[15px] text-slate-600">
               Guest speakers are announced to enrolled students closer to each session.
             </p>
+            {mentors.map((m) => (
+              <article
+                key={m.id}
+                className="mt-3 grid gap-5 rounded-card border border-line bg-white p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:p-6"
+              >
+                <PhotoSlot
+                  ratio="4/5"
+                  caption="PHOTO · PORTRAIT"
+                  src={m.photo}
+                  alt={`${m.name}, ${m.credentials}`}
+                  sizes="(min-width: 640px) 160px, 100vw"
+                  className="w-full max-w-[16rem] sm:max-w-none"
+                />
+                <div className="flex flex-col gap-2">
+                  <p className="eyebrow text-orange-700">{m.academyRole}</p>
+                  <h3 className="text-[19px] font-semibold text-ink">
+                    {m.name}, <span className="font-mono text-[15px]">{m.credentials}</span>
+                  </h3>
+                  <p className="text-[14px] font-medium text-blue-900">{m.title}</p>
+                  {m.bio.map((para) => (
+                    <p key={para.slice(0, 32)} className="text-[15px] text-slate-600">
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </Row>
 
